@@ -1,0 +1,82 @@
+iverilog               c1_return        ok
+verilator-5020         c1_return        ok
+verilator-5048         c1_return        ok
+verilator-5055         c1_return        ok
+yosys-native           c1_return        FAIL
+yosys-slang            c1_return        ok
+yosys-slang-netlist-sim c1_return        FUNC PASS
+pyslang                c1_return        ok
+xsim                   c1_return        ok
+vivado-synth           c1_return        ok
+iverilog               c2_import        ok
+verilator-5020         c2_import        ok
+verilator-5048         c2_import        ok
+verilator-5055         c2_import        ok
+yosys-native           c2_import        FAIL
+yosys-slang            c2_import        ok
+yosys-slang-netlist-sim c2_import        FUNC PASS
+pyslang                c2_import        ok
+xsim                   c2_import        ok
+vivado-synth           c2_import        ok
+iverilog               c3_structlit     FAIL
+verilator-5020         c3_structlit     ok
+verilator-5048         c3_structlit     ok
+verilator-5055         c3_structlit     ok
+yosys-native           c3_structlit     FAIL
+yosys-slang            c3_structlit     ok
+yosys-slang-netlist-sim c3_structlit     FUNC PASS
+pyslang                c3_structlit     ok
+xsim                   c3_structlit     ok
+vivado-synth           c3_structlit     ok
+iverilog               c4_callselect    FAIL
+verilator-5020         c4_callselect    FAIL
+verilator-5048         c4_callselect    ok
+verilator-5055         c4_callselect    ok
+yosys-native           c4_callselect    FAIL
+yosys-slang            c4_callselect    ok
+yosys-slang-netlist-sim c4_callselect    FUNC PASS
+pyslang                c4_callselect    ok
+xsim                   c4_callselect    ok
+vivado-synth           c4_callselect    FAIL
+iverilog               c5_inside        FAIL
+verilator-5020         c5_inside        ok
+verilator-5048         c5_inside        ok
+verilator-5055         c5_inside        ok
+yosys-native           c5_inside        FAIL
+yosys-slang            c5_inside        ok
+yosys-slang-netlist-sim c5_inside        FUNC PASS
+pyslang                c5_inside        ok
+xsim                   c5_inside        ok
+vivado-synth           c5_inside        ok
+iverilog               c6_negcast       ok
+verilator-5020         c6_negcast       ok
+verilator-5048         c6_negcast       ok
+verilator-5055         c6_negcast       ok
+yosys-native           c6_negcast       ok
+yosys-slang            c6_negcast       ok
+yosys-native-netlist-sim c6_negcast       FUNC PASS
+yosys-slang-netlist-sim c6_negcast       FUNC PASS
+pyslang                c6_negcast       ok
+xsim                   c6_negcast       ok
+vivado-synth           c6_negcast       ok
+iverilog               c7_packed2d      ok
+verilator-5020         c7_packed2d      ok
+verilator-5048         c7_packed2d      ok
+verilator-5055         c7_packed2d      ok
+yosys-native           c7_packed2d      ok
+yosys-slang            c7_packed2d      ok
+yosys-native-netlist-sim c7_packed2d      FUNC PASS
+yosys-slang-netlist-sim c7_packed2d      FUNC PASS
+pyslang                c7_packed2d      ok
+xsim                   c7_packed2d      ok
+vivado-synth           c7_packed2d      ok
+iverilog               c8_varpartsel    FAIL
+verilator-5020         c8_varpartsel    FAIL
+verilator-5048         c8_varpartsel    FAIL
+verilator-5055         c8_varpartsel    FAIL
+yosys-native           c8_varpartsel    ok
+yosys-slang            c8_varpartsel    FAIL
+yosys-native-netlist-sim c8_varpartsel    FUNC PASS
+pyslang                c8_varpartsel    FAIL
+xsim                   c8_varpartsel    FAIL
+vivado-synth           c8_varpartsel    FAIL

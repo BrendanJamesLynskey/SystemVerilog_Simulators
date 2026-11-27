@@ -1,0 +1,2 @@
+c8_varpartsel.sv:2: ERROR: reference to non-constant variable 'i' is not allowed in a constant expression
+ERROR: Design elaboration failed; see full log for details

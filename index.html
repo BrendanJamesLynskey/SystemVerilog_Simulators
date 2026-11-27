@@ -253,6 +253,7 @@ html[data-concept=blueprint] .callout,html[data-concept=blueprint] .diagram-grid
     <span class="tag">Vivado xsim</span>
     <span class="tag">Questa Starter</span>
     <span class="tag">slang</span>
+    <span class="tag">Yosys</span>
     <span class="tag">Portability</span>
   </div>
 </section>
@@ -277,6 +278,7 @@ html[data-concept=blueprint] .callout,html[data-concept=blueprint] .diagram-grid
     <li><a href="#s14">Choosing a simulator — and the disk it needs</a></li>
     <li><a href="#s15">Set-up recipes</a></li>
     <li><a href="#s16">Measured under an automated agent: speed, coverage and a pull-up quirk</a></li>
+    <li><a href="#s17">The synthesis subset: eight constructs, with Yosys</a></li>
   </ol>
 </section>
 
@@ -635,9 +637,59 @@ endmodule
   <div class="callout"><div class="callout-label">xsim</div><p>Vivado xsim 2025.2 was not part of these runs: it cannot run in CI without a Vivado install, so the agent benches use only Icarus and Verilator. The xsim findings stay those on slide 08.</p></div>
 </section>
 
+<!-- 17 SYNTHESIS SUBSET -->
+<section class="slide" id="s17">
+  <div class="slide-number">17</div>
+  <h2>The synthesis subset: eight constructs, with Yosys</h2>
+  <p>A book on low-latency trading designs in RTL (Julian R. Edwards, <em>FPGA Design for Low-Latency Trading: From RTL to Tick-to-Trade</em>, 1st ed., 2026, section 3.7 and Table 3.1) lists eight SystemVerilog constructs whose synthesis support differs between tools. The book is the source of the list only: the examples below are our own minimal files, each run through every tool installed here. For the simulators in the earlier slides, accepting a file means the front end parses and elaborates it; for Yosys and Vivado it means the design synthesised.</p>
+  <p class="legend"><span style="color:var(--green)">✓ accepted</span><span style="color:var(--accent)">◐ accepted, outside the standard</span><span style="color:var(--red)">✗ rejected</span><span><sup>O</sup> observed, 2026-11-27</span></p>
+  <div class="table-wrap"><table class="sm">
+    <tr><th>Construct</th><th>Icarus 12.0</th><th>Verilator 5.020</th><th>Verilator 5.048 &amp; 5.055</th><th>xsim 2025.2</th><th>Vivado synth 2025.2</th><th>Yosys 0.70</th><th>Yosys + slang</th><th>pyslang 12.1</th></tr>
+    <tr><td><code>return</code> in a function</td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td><code>import p::*;</code> in the module header</td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td>Struct literal with member names <code>'{v: 1, d: a}</code></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td>Bit-select on a function call <code>f(a)[7:0]</code></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td><code>inside</code> with a value list</td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td>Negated size cast <code>-33'(a)</code> of a signed value</td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td>Write to one row of a packed 2-D array <code>m[i] &lt;= d</code></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td><td class="y">✓<sup>O</sup></td></tr>
+    <tr><td>Part-select with a loop variable <code>v[i:0]</code></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="p">◐<sup>O</sup></td><td class="n">✗<sup>O</sup></td><td class="n">✗<sup>O</sup></td></tr>
+  </table></div>
+  <h3>The exact failures</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Construct</th><th>Tool</th><th>Message</th></tr>
+    <tr><td><code>return</code></td><td>Yosys (native)</td><td class="err">syntax error, unexpected TOK_ID (<code>return</code> is read as a name; assigning to the function's name works)</td></tr>
+    <tr><td><code>import p::*;</code> in the header</td><td>Yosys (native)</td><td class="err">syntax error, unexpected TOK_IMPORT, expecting '#' or '(' or ';'</td></tr>
+    <tr><td>Struct literal</td><td>Icarus 12.0</td><td class="err">syntax error; Malformed statement</td></tr>
+    <tr><td>Struct literal</td><td>Yosys (native)</td><td class="err">syntax error, unexpected ':'</td></tr>
+    <tr><td>Select on a call</td><td>Icarus 12.0</td><td class="err">syntax error; Syntax error in continuous assignment</td></tr>
+    <tr><td>Select on a call</td><td>Verilator 5.020</td><td class="err">syntax error, unexpected '[', expecting ',' or ';' (accepted from 5.048)</td></tr>
+    <tr><td>Select on a call</td><td>Yosys (native)</td><td class="err">syntax error, unexpected '['</td></tr>
+    <tr><td>Select on a call</td><td>Vivado synthesis</td><td class="err">Synth 8-12513: select on function call violates IEEE 1800 syntax</td></tr>
+    <tr><td><code>inside</code></td><td>Icarus 12.0</td><td class="err">sorry: "inside" expressions not supported yet.</td></tr>
+    <tr><td><code>inside</code></td><td>Yosys (native)</td><td class="err">syntax error, unexpected TOK_ID</td></tr>
+    <tr><td>Loop-variable part-select</td><td>Icarus 12.0</td><td class="err">Part select expressions must be constant</td></tr>
+    <tr><td>Loop-variable part-select</td><td>Verilator (all three)</td><td class="err">First value of [a:b] isn't a constant, maybe you want +: or -:</td></tr>
+    <tr><td>Loop-variable part-select</td><td>xsim, Vivado synthesis</td><td class="err">VRFC 10-2951 / Synth 8-35: 'i' is not a constant</td></tr>
+    <tr><td>Loop-variable part-select</td><td>Yosys + slang, pyslang</td><td class="err">reference to non-constant variable 'i' is not allowed in a constant expression</td></tr>
+  </table></div>
+  <h3>What each construct is, in plain terms</h3>
+  <ul>
+    <li><strong>Return statement.</strong> <code>return x + 1;</code> instead of assigning to the function's own name. Native Yosys needs the older form.</li>
+    <li><strong>Package import in the module header.</strong> <code>module t import p::*; (...)</code> makes a package's names visible to the whole module, ports included. Native Yosys does not parse the header form.</li>
+    <li><strong>Struct literal.</strong> <code>'{v: 1'b1, d: a}</code> names each member of a packed struct instead of concatenating them by position.</li>
+    <li><strong>Select on a call.</strong> <code>f(a)[7:0]</code> takes bits of a function result without a temporary. Vivado treats it as outside the standard; slang, xsim and Verilator 5.048 or later accept it.</li>
+    <li><strong><code>inside</code>.</strong> <code>a inside {4'd2, 4'd5}</code> is a membership test against a value list.</li>
+    <li><strong>Negated size cast.</strong> <code>-33'(a)</code> widens a signed 32-bit value to 33 bits, then negates it, so the most negative input does not overflow.</li>
+    <li><strong>Packed 2-D write.</strong> <code>m[i] &lt;= d</code> writes one byte-wide row of a <code>[3:0][7:0]</code> vector, selected at run time.</li>
+    <li><strong>Loop-variable part-select.</strong> <code>v[i:0]</code> with <code>i</code> a loop variable: the standard requires both bounds to be constants, so rejection is the correct answer.</li>
+  </ul>
+  <div class="callout"><div class="callout-label">Accepting is not the same as being right</div><p>Every design that Yosys accepted was synthesised and its netlist simulated in Icarus 12.0 against the intended function: all ten netlists (three native, seven with slang) matched. The inputs were exhaustive except two cases: the 32-bit negation used 2,000 inputs including the extremes, and the packed array wrote all four rows. That includes native Yosys on the loop-variable part-select, which it accepts by unrolling the loop and then reading each <code>i</code> as a constant: the result is the natural prefix-parity function, but the code is not legal SystemVerilog and the other tools refuse it. The Vivado netlists were not simulated. Verilator, Icarus, xsim and pyslang were front-end checks only (<code>--lint-only</code>, compile, <code>xvlog</code> and <code>xelab</code>), so a tick there does not say the construct synthesises. Verilator's only warnings were width warnings on the package constant (a 32-bit <code>K</code> added to an 8-bit value).</p></div>
+  <p>Yosys was run two ways: its built-in Verilog front end (<code>read_verilog -sv</code>) and the slang plugin (<code>read_slang</code>, slang 12.1.0), each followed by <code>synth</code>. Vivado ran <code>synth_design</code> out of context for an Artix-7 part. Re-run everything with <code>tests/sv37/run.sh</code> in the repository; the script's header says how.</p>
+</section>
+
 <footer class="footer">
   <p><a href="https://github.com/BrendanJamesLynskey/SystemVerilog_Simulators">github.com/BrendanJamesLynskey/SystemVerilog_Simulators</a> · part of the <a href="https://github.com/BrendanJamesLynskey/Hardware">Hardware</a> collection</p>
-  <p>Observed results: Icarus Verilog 12.0, Verilator 5.020 (Verilator 5.048 and cocotb 2.0.1 for slide 16), AMD Vivado simulator (xsim) 2025.2, pyslang 11.0, September 2026. Documented results: AMD UG900 (Vivado simulator SystemVerilog support tables) and Altera's Questa–Altera FPGA Edition product page and community forum.</p>
+  <p>Observed results: Icarus Verilog 12.0, Verilator 5.020 (Verilator 5.048 and cocotb 2.0.1 for slide 16), AMD Vivado simulator (xsim) 2025.2, pyslang 11.0, September 2026. Slide 17, 2026-11-27: Icarus 12.0, Verilator 5.020, 5.048 and 5.055, xsim and Vivado synthesis 2025.2, Yosys 0.70+385 (native front end and slang 12.1.0 plugin), pyslang 12.1.0. Documented results: AMD UG900 (Vivado simulator SystemVerilog support tables) and Altera's Questa–Altera FPGA Edition product page and community forum.</p>
 </footer>
 
 <script>

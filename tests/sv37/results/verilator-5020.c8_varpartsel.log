@@ -1,0 +1,5 @@
+%Error: c8_varpartsel.sv:2:53: First value of [a:b] isn't a constant, maybe you want +: or -:
+                             : ... note: In instance 't'
+    2 |   always_comb for (int i = 0; i < 8; i++) y[i] = ^v[i:0];
+      |                                                     ^
+%Error: Exiting due to 1 error(s)

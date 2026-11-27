@@ -1,6 +1,6 @@
 # Free SystemVerilog Simulators — What Actually Runs
 
-An interactive presentation comparing the free SystemVerilog tools — Icarus Verilog, Verilator, the AMD Vivado simulator (xsim), Questa–Altera FPGA Starter Edition and the slang front end — construct by construct. It grew out of putting the nineteen coding challenges in three interview-preparation repositories through every available tool and recording each error message.
+An interactive presentation comparing the free SystemVerilog tools — Icarus Verilog, Verilator, the AMD Vivado simulator (xsim), Questa–Altera FPGA Starter Edition and the slang front end, plus Yosys for the synthesis subset — construct by construct. It grew out of putting the nineteen coding challenges in three interview-preparation repositories through every available tool and recording each error message.
 
 **Author**: Brendan Lynskey 2026
 
@@ -29,9 +29,11 @@ An interactive presentation comparing the free SystemVerilog tools — Icarus Ve
 | 14 | Choosing a simulator | Which tool for which job; disk space and HDD vs SSD for Vivado |
 | 15 | Set-up recipes | slang, rootless Verilator, Icarus, and command-line xsim with DPI-C |
 | 16 | Measured under an automated agent | Verilator 5.048 vs Icarus 12.0 wall times on the same cocotb benches (1.8x to 7.5x), checker sources needed in the Verilator coverage run, and the Icarus 12 `tri1` pull-up quirk with a minimal reproduction |
+| 17 | The synthesis subset | Eight constructs (return, header import, struct literal, select on a call, `inside`, negated size cast, packed 2-D write, loop-variable part-select) across Icarus, three Verilators, xsim, Vivado synthesis, Yosys (native and slang) and pyslang, with exact messages; netlists of everything Yosys accepted simulated against the intended function. Test files and re-run script in `tests/sv37/` |
 
 ## Sources
 
+- **Synthesis-subset constructs (slide 17, 2026-11-27):** the list of eight constructs comes from Julian R. Edwards, *FPGA Design for Low-Latency Trading: From RTL to Tick-to-Trade* (1st ed., 2026), section 3.7 and Table 3.1; the examples are our own. Observed with Icarus Verilog 12.0, Verilator 5.020 / 5.048 / 5.055, Vivado xsim and Vivado synthesis 2025.2, Yosys 0.70+385 (built-in front end and the slang 12.1.0 plugin) and pyslang 12.1.0; files, benches, logs and `run.sh` in [`tests/sv37`](tests/sv37).
 - **FPGA_Design_Agent measurements (development tasks, 2026-11-09):** Verilator 5.048 and Icarus Verilog 12.0 under cocotb 2.0.1, run in the agent's sandbox container; slide 16. The `tri1` reproduction was re-run for this deck with Icarus 12.0.
 - **Verilator 5.048 re-test (FPGA_Design_Agent brief 04f, 2026-11-01):** a fifth column, filled only for the cells that were re-run: concurrent assertions and `##` sequences now run, constrained random runs when `z3` is on `PATH`, and covergroups are accepted but ignored (`COVERIGN`, no coverage collected). Other cells are unknown for 5.048. cocotb 2 needs Verilator 5.036 or newer, so it does not run on 5.020.
 - **Observed:** Icarus Verilog 12.0, Verilator 5.020 (Ubuntu 24.04 package), AMD Vivado simulator (xsim) 2025.2 and pyslang 11.0, run on the challenge files in

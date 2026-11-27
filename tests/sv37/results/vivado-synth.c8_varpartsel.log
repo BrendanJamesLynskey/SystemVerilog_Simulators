@@ -1,0 +1,42 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Nov 27 16:16:24 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tmp/x/viv_c8_varpartsel.tcl
+# set_param general.maxThreads 1
+# set_param synth.maxThreads 1
+# read_verilog -sv pkg.sv c8_varpartsel.sv
+read_verilog: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1554.684 ; gain = 8.031 ; free physical = 3561 ; free virtual = 13084
+# synth_design -top t -part xc7a35tcpg236-1 -mode out_of_context
+Command: synth_design -top t -part xc7a35tcpg236-1 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 3353347
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2009.371 ; gain = 454.652 ; free physical = 2746 ; free virtual = 12269
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-35] 'i' is not a constant [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv:2]
+ERROR: [Synth 8-9960] range must be bounded by constant expressions [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv:2]
+INFO: [Synth 8-10285] module 't' is ignored due to previous errors [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv:3]
+INFO: [Synth 8-9084] Verilog file '~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv' ignored due to errors
+ERROR: [Synth 8-12188] Failed to read verilog '~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv'
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2092.340 ; gain = 537.621 ; free physical = 2677 ; free virtual = 12200
+---------------------------------------------------------------------------------
+synthesize failed
+INFO: [Common 17-83] Releasing license: Synthesis
+7 Infos, 0 Warnings, 0 Critical Warnings and 4 Errors encountered.
+synth_design failed
+synth_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2092.348 ; gain = 537.664 ; free physical = 2677 ; free virtual = 12200
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1735.176; main = 1386.448; forked = 348.728
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3086.559; main = 2092.344; forked = 994.215
+ERROR: [Common 17-69] Command failed: Vivado Synthesis failed
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 27 16:16:45 2026...

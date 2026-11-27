@@ -1,0 +1,2 @@
+FUNC PASS
+tb_c7_packed2d.sv:7: $finish called at 36 (1s)

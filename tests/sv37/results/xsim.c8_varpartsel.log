@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv" into library work
+INFO: [VRFC 10-311] analyzing module t
+ERROR: [VRFC 10-2951] 'i' is not a constant [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv:2]
+ERROR: [VRFC 10-1775] range must be bounded by constant expressions [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv:2]
+ERROR: [VRFC 10-8530] module 't' is ignored due to previous errors [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c8_varpartsel.sv:1]

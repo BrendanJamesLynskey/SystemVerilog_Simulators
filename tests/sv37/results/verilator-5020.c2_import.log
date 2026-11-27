@@ -1,0 +1,10 @@
+%Warning-WIDTHEXPAND: c2_import.sv:2:16: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'a' generates 8 bits.
+                                       : ... note: In instance 't'
+    2 |   assign y = a + K;
+      |                ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.020
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: c2_import.sv:2:12: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+                                      : ... note: In instance 't'
+    2 |   assign y = a + K;
+      |            ^

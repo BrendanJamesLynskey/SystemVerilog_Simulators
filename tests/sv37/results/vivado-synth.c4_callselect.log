@@ -1,0 +1,41 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Nov 27 16:14:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tmp/x/viv_c4_callselect.tcl
+# set_param general.maxThreads 1
+# set_param synth.maxThreads 1
+# read_verilog -sv pkg.sv c4_callselect.sv
+read_verilog: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1554.680 ; gain = 8.031 ; free physical = 3273 ; free virtual = 13075
+# synth_design -top t -part xc7a35tcpg236-1 -mode out_of_context
+Command: synth_design -top t -part xc7a35tcpg236-1 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 3350219
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2009.367 ; gain = 454.652 ; free physical = 2521 ; free virtual = 12323
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-12513] select on function call violates IEEE 1800 syntax [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c4_callselect.sv:3]
+INFO: [Synth 8-10285] module 't' is ignored due to previous errors [~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c4_callselect.sv:4]
+INFO: [Synth 8-9084] Verilog file '~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c4_callselect.sv' ignored due to errors
+ERROR: [Synth 8-12188] Failed to read verilog '~/Claude_sandbox/SystemVerilog_Simulators/tests/sv37/c4_callselect.sv'
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2091.336 ; gain = 536.621 ; free physical = 2449 ; free virtual = 12251
+---------------------------------------------------------------------------------
+synthesize failed
+INFO: [Common 17-83] Releasing license: Synthesis
+7 Infos, 0 Warnings, 0 Critical Warnings and 3 Errors encountered.
+synth_design failed
+synth_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2091.344 ; gain = 536.664 ; free physical = 2449 ; free virtual = 12251
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1734.538; main = 1385.827; forked = 348.711
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3085.555; main = 2091.340; forked = 994.215
+ERROR: [Common 17-69] Command failed: Vivado Synthesis failed
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 27 16:14:22 2026...

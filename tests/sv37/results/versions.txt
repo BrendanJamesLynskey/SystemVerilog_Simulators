@@ -1,0 +1,9 @@
+date: 2026-11-27T16:11:54Z
+Yosys 0.70+385 (git sha1 098e46a36, Release, Clang /usr/bin/clang++ 21.1.8)
+slang version 12.1.0+42710c788
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+Verilator 5.055 devel rev v5.054-219-g12ce86083 (mod)
+pyslang 12.1.0
+vivado v2025.2 (64-bit)

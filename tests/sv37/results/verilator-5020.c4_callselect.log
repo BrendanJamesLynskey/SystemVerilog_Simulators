@@ -1,0 +1,4 @@
+%Error: c4_callselect.sv:3:18: syntax error, unexpected '[', expecting ',' or ';'
+    3 |   assign y = f(a)[7:0];
+      |                  ^
+%Error: Exiting due to 1 error(s)
