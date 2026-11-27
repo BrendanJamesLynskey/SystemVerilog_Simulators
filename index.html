@@ -249,7 +249,7 @@ html[data-concept=blueprint] .callout,html[data-concept=blueprint] .diagram-grid
   <p class="subtitle">Icarus, Verilator, AMD's Vivado simulator, Questa–Altera Starter and the slang front end, compared construct by construct — from putting nineteen interview-prep RTL challenges through them and recording every error message.</p>
   <div class="tags">
     <span class="tag">Icarus Verilog 12</span>
-    <span class="tag">Verilator 5.020</span>
+    <span class="tag">Verilator 5.020 to 5.055</span>
     <span class="tag">Vivado xsim</span>
     <span class="tag">Questa Starter</span>
     <span class="tag">slang</span>
@@ -324,10 +324,10 @@ html[data-concept=blueprint] .callout,html[data-concept=blueprint] .diagram-grid
   <div class="table-wrap"><table>
     <tr><th>Tool</th><th>Version used</th><th>Cost / licence</th><th>What it is</th></tr>
     <tr><td><strong>Icarus Verilog</strong></td><td>12.0</td><td>Free, GPL</td><td>Event-driven interpreter (<code>iverilog</code> → <code>vvp</code>). Strong Verilog-2005, partial SystemVerilog</td></tr>
-    <tr><td><strong>Verilator</strong></td><td>5.020 (Ubuntu 24.04 package)</td><td>Free, LGPL/Artistic</td><td>Compiles SV to C++. Version 5 added <code>--timing</code>, so delays, <code>fork</code> and events work in testbenches. Newer releases than 5.020 support more</td></tr>
+    <tr><td><strong>Verilator</strong></td><td>5.020 (Ubuntu 24.04 package) for the challenge results, slides 4 to 15; 5.048 for the re-run cells and slide 16; 5.020, 5.048 and 5.055 side by side on slide 17</td><td>Free, LGPL/Artistic</td><td>Compiles SV to C++. Version 5 added <code>--timing</code>, so delays, <code>fork</code> and events work in testbenches. Newer releases than 5.020 support more (the cells below say which version they were observed on)</td></tr>
     <tr><td><strong>AMD Vivado simulator</strong> (xsim)</td><td>2025.2</td><td>Free in Vivado ML Standard edition (AMD account)</td><td>Full event-driven simulator: classes, constrained random, covergroups, SVA, DPI-C, UVM 1.2</td></tr>
     <tr><td><strong>Questa–Altera FPGA Starter</strong></td><td>—</td><td>Free with Quartus Prime Lite; one-year node-locked licence, renewable</td><td>Siemens Questa, capacity-limited; verification features need a paid licence</td></tr>
-    <tr><td><strong>slang</strong></td><td>pyslang 11.0</td><td>Free, MIT</td><td>Complete SV parser and elaborator with precise diagnostics. <strong>Does not simulate</strong></td></tr>
+    <tr><td><strong>slang</strong></td><td>pyslang 11.0 for the challenge results, slides 4 to 15; pyslang 12.1.0 on slide 17 (slang 12.1.0 inside the Yosys plugin)</td><td>Free, MIT</td><td>Complete SV parser and elaborator with precise diagnostics. <strong>Does not simulate</strong></td></tr>
   </table></div>
   <p>Commercial simulators (Synopsys VCS, Cadence Xcelium, Siemens Questa) support essentially the whole language, and are the reference the other tools are measured against.</p>
 </section>
@@ -339,7 +339,7 @@ html[data-concept=blueprint] .callout,html[data-concept=blueprint] .diagram-grid
   <p class="legend"><span style="color:var(--green)">✓ works</span><span style="color:var(--accent)">◐ partly</span><span style="color:var(--red)">✗ fails</span><span>? not established</span></p>
   <p class="legend"><span><sup>O</sup> observed in this exercise</span><span><sup>D</sup> vendor documentation</span><span><sup>K</sup> widely known, not re-tested here</span></p>
   <div class="table-wrap"><table class="sm" id="matrix"></table></div>
-  <p>The Icarus, Verilator and xsim columns are what those versions actually did with the challenge files (xsim 2025.2 ran the ten that the other two could not); cells marked D come from AMD's UG900 (Appendix B) or, for Questa Starter, Altera's product page and support forum.</p>
+  <p>The Icarus, Verilator and xsim columns are what those versions actually did with the challenge files (xsim 2025.2 ran the ten that the other two could not): the <em>Verilator 5.020</em> column was observed on 5.020, and the <em>Verilator 5.048</em> column only for the cells re-run on 5.048 (slide 17 adds 5.055). Slang's results on slides 4 to 15 are pyslang 11.0; slide 17 uses pyslang 12.1.0. cells marked D come from AMD's UG900 (Appendix B) or, for Questa Starter, Altera's product page and support forum.</p>
 </section>
 
 <!-- 05 INTERACTIVE -->
@@ -689,7 +689,7 @@ endmodule
 
 <footer class="footer">
   <p><a href="https://github.com/BrendanJamesLynskey/SystemVerilog_Simulators">github.com/BrendanJamesLynskey/SystemVerilog_Simulators</a> · part of the <a href="https://github.com/BrendanJamesLynskey/Hardware">Hardware</a> collection</p>
-  <p>Observed results: Icarus Verilog 12.0, Verilator 5.020 (Verilator 5.048 and cocotb 2.0.1 for slide 16), AMD Vivado simulator (xsim) 2025.2, pyslang 11.0, September 2026. Slide 17, 2026-11-27: Icarus 12.0, Verilator 5.020, 5.048 and 5.055, xsim and Vivado synthesis 2025.2, Yosys 0.70+385 (native front end and slang 12.1.0 plugin), pyslang 12.1.0. Documented results: AMD UG900 (Vivado simulator SystemVerilog support tables) and Altera's Questa–Altera FPGA Edition product page and community forum.</p>
+  <p>Observed results, by slide: slides 4 to 15 on Icarus Verilog 12.0, Verilator 5.020 (the 5.048 column only for the cells re-run on 5.048), AMD Vivado simulator (xsim) 2025.2 and pyslang 11.0, September 2026; slide 16 on Verilator 5.048 with Icarus 12.0 and cocotb 2.0.1. Slide 17, 2026-11-27: Icarus 12.0, Verilator 5.020, 5.048 and 5.055, xsim and Vivado synthesis 2025.2, Yosys 0.70+385 (native front end and slang 12.1.0 plugin), pyslang 12.1.0. Documented results: AMD UG900 (Vivado simulator SystemVerilog support tables) and Altera's Questa–Altera FPGA Edition product page and community forum.</p>
 </footer>
 
 <script>
